@@ -1,0 +1,25 @@
+# Layout of the disk image window, read by dmgbuild (see tools/make_dmg.sh).
+# Positions are icon centers, in points from the top left of the window's content.
+
+files = [
+    "build/KeyLink.app",
+    "docs/dmg/Read Me.txt",
+    "build/dmg/GitHub.webloc",
+]
+symlinks = {"Applications": "/Applications"}
+hide_extensions = ["Read Me.txt", "GitHub.webloc"]
+
+background = "docs/dmg/background.png"      # background@2x.png is added for Retina displays
+icon = "Resources/AppIcon.icns"             # icon of the mounted disk
+
+format = "UDZO"
+filesystem = "HFS+"
+window_rect = ((200, 120), (660, 540))
+icon_size = 120
+text_size = 13
+icon_locations = {
+    "KeyLink.app": (170, 200),
+    "Applications": (490, 200),
+    "Read Me.txt": (130, 407),
+    "GitHub.webloc": (330, 407),
+}

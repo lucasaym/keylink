@@ -1,4 +1,4 @@
-# Compiles and tests KeyLink on a GitHub Mac at every push.
+# Compiles and tests KeyLink on a GitHub Mac at every push, then builds the .dmg and a picture of its window.
 name: Build
 
 on:
@@ -18,3 +18,13 @@ jobs:
       - run: python3 tools/check_i18n.py
       - run: bash build.sh --arch universal
       - run: build/KeyLink.app/Contents/MacOS/KeyLink --diagnose
+      - run: bash tools/make_dmg.sh
+      - name: Picture of the disk image window
+        continue-on-error: true
+        run: bash tools/preview_dmg.sh build/KeyLink-*.dmg build/dmg-window.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dmg-window
+          path: build/dmg-window.png
+          if-no-files-found: ignore

@@ -1,29 +1,28 @@
 #!/usr/bin/env bash
-# Builds build/KeyLink-<version>.dmg from the app already in build/ (run `bash build.sh` first).
-# macOS only: uses hdiutil. The release workflow runs this on a GitHub Mac.
+# Builds build/KeyLink-<version>.dmg from the app already in build/. macOS only.
+# The look comes from docs/dmg: background, icons and settings.py (positions).
+# The release workflow (.github/workflows/release.yml) runs this on a GitHub Mac.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION="$(sed -n 's/^VERSION="\(.*\)"$/\1/p' build.sh)"
-APP="build/KeyLink.app"
-[ -d "${APP}" ] || { echo "Missing ${APP}: run bash build.sh first."; exit 1; }
-codesign --verify --deep "${APP}"
-
-STAGE="build/dmg"
 DMG="build/KeyLink-${VERSION}.dmg"
-rm -rf "${STAGE}" "${DMG}"
-mkdir -p "${STAGE}"
-ditto "${APP}" "${STAGE}/KeyLink.app"
-ln -s /Applications "${STAGE}/Applications"
-cp "docs/dmg/Read Me.txt" "${STAGE}/Read Me.txt"
-
-# hdiutil sometimes reports "Resource busy" on CI machines: a few tries.
-for attempt in 1 2 3; do
-  if hdiutil create -volname "KeyLink ${VERSION}" -srcfolder "${STAGE}" -fs HFS+ -format UDZO -ov "${DMG}"; then
-    break
-  fi
-  [ "${attempt}" -lt 3 ] || exit 1
-  sleep 5
+for app in "build/KeyLink.app"; do
+  [ -d "${app}" ] || { echo "Missing ${app}: build it first."; exit 1; }
+  codesign --verify --deep "${app}"
 done
-hdiutil verify "${DMG}"
+
+# The GitHub button is a real link file with its own icon: a background can't be clicked.
+rm -rf build/dmg "${DMG}"
+mkdir -p build/dmg
+cp docs/dmg/GitHub.webloc build/dmg/GitHub.webloc
+xcrun swift tools/set_icon.swift docs/dmg/GitHub.icns build/dmg/GitHub.webloc
+
+# dmgbuild writes the window layout directly, without driving the Finder.
+[ -x build/venv/bin/dmgbuild ] || {
+  python3 -m venv build/venv
+  build/venv/bin/pip install --quiet --disable-pip-version-check dmgbuild==1.6.5
+}
+build/venv/bin/dmgbuild -s docs/dmg/settings.py "KeyLink ${VERSION}" "${DMG}"
+hdiutil verify -quiet "${DMG}"
 echo "✓ ${DMG}"
