@@ -1,0 +1,49 @@
+KeyLink — make any external keyboard behave on your Mac
+by Lucas Aymard
+
+INSTALL
+  Drag KeyLink to Applications, then open it. It lives in the menu bar.
+  macOS 12.3 or later, Intel or Apple silicon.
+
+FIRST LAUNCH
+  The app is not notarized by Apple yet, so macOS blocks it the first time.
+  • macOS 15 Sequoia or later: open the app, click Done, then go to
+    System Settings › Privacy & Security and click "Open Anyway".
+  • macOS 14 or earlier: Control-click the app, choose Open, then Open again.
+
+OPEN AT LOGIN
+  macOS forgets the fix when it restarts: click Turn On in the panel.
+
+PERMISSIONS
+  None for the top row. The optional Fn key needs Input Monitoring:
+  KeyLink only asks macOS for the Fn key, never for what you type.
+
+More: https://github.com/lucasaym/keylink
+
+────────────────────────────────────────────────────────────────
+
+KeyLink — des claviers externes qui marchent vraiment sur ton Mac
+par Lucas Aymard
+
+INSTALLATION
+  Glisse KeyLink dans Applications, puis ouvre-le. Il vit dans la barre
+  de menus. macOS 12.3 ou plus récent, Intel ou Apple silicon.
+
+PREMIER LANCEMENT
+  L'app n'est pas encore notarisée par Apple : macOS la bloque la
+  première fois.
+  • macOS 15 Sequoia ou plus récent : ouvre l'app, clique sur Terminé, puis
+    va dans Réglages Système › Confidentialité et sécurité et clique sur
+    « Ouvrir quand même ».
+  • macOS 14 ou plus ancien : clic droit sur l'app, Ouvrir, puis Ouvrir.
+
+OUVERTURE AVEC LA SESSION
+  macOS oublie la réparation au redémarrage : clique sur Activer dans le
+  panneau.
+
+AUTORISATIONS
+  Aucune pour la rangée du haut. La touche Fn, en option, demande
+  Surveillance de l'entrée : KeyLink ne demande à macOS que la touche Fn,
+  jamais ce que tu tapes.
+
+Plus d'infos : https://github.com/lucasaym/keylink
