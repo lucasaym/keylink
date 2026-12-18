@@ -12,11 +12,12 @@ for app in "build/KeyLink.app"; do
   codesign --verify --deep "${app}"
 done
 
-# The GitHub button is a real link file with its own icon: a background can't be clicked.
+# The two buttons are real files with their own icons: a background can't be clicked.
 rm -rf build/dmg "${DMG}"
 mkdir -p build/dmg
-cp docs/dmg/GitHub.webloc build/dmg/GitHub.webloc
+cp docs/dmg/GitHub.webloc "docs/dmg/Read Me.txt" build/dmg/
 xcrun swift tools/set_icon.swift docs/dmg/GitHub.icns build/dmg/GitHub.webloc
+xcrun swift tools/set_icon.swift docs/dmg/ReadMe.icns "build/dmg/Read Me.txt"
 
 # dmgbuild writes the window layout directly, without driving the Finder.
 [ -x build/venv/bin/dmgbuild ] || {

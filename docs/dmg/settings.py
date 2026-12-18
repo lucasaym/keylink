@@ -3,7 +3,7 @@
 
 files = [
     "build/KeyLink.app",
-    "docs/dmg/Read Me.txt",
+    "build/dmg/Read Me.txt",
     "build/dmg/GitHub.webloc",
 ]
 symlinks = {"Applications": "/Applications"}
@@ -20,6 +20,6 @@ text_size = 13
 icon_locations = {
     "KeyLink.app": (170, 200),
     "Applications": (490, 200),
-    "Read Me.txt": (130, 407),
-    "GitHub.webloc": (330, 407),
+    "Read Me.txt": (260, 407),
+    "GitHub.webloc": (400, 407),
 }
